@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <link rel="icon" href="/image/heroimage.png" type="image/png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GanzApps — Gudang Software Open-source Terbaik!</title>
+  <meta name="description" content="GanzApps adalah tempat gudang berkumpulnya software open-source yang dikembangkan oleh banyak developer aktif di GitHub." />
+
+  <!-- Google Fonts: Baloo 2 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" id="brand-logo" aria-label="GanzApps Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="36" height="36" rx="10" fill="#141414" />
+            <path d="M27 15.5C25.5 13 22.9 11.5 19.8 11.5C15 11.5 11.5 15.1 11.5 20C11.5 24.9 15 28.5 19.9 28.5C24.7 28.5 28 25.3 28.3 20.5H20.5" stroke="#FAF9F5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="27.5" cy="12.5" r="3" fill="#E85D04" />
+          </svg>
+        </span>
+        <span class="brand-name">GanzApps</span>
+      </a>
+
+      <!-- Navigation Desktop & Mobile -->
+      <nav class="main-nav" id="main-nav" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="#whats-this" class="nav-link">What's this?</a></li>
+          <li><a href="#about-me" class="nav-link">About Me</a></li>
+          <li><a href="#traktir" class="nav-link">Traktir</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <!-- Hamburger Button (Mobile) -->
+      <button
+        class="hamburger"
+        id="hamburger-btn"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================
+       VIEW 1: LAYAR UTAMA
+       ========================= -->
+  <main id="home-view">
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="whats-this">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">GanzApps - Gudang Software Open-source Terbaik!</p>
+          <h1 class="hero-tagline">
+            Simpan uangmu, gunakan alternatif dan
+            <span class="highlight-gratis">
+              gratis
+              <svg class="underline-hook" viewBox="0 0 220 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 13.5C58 4.5 148 2.5 217 11.5" stroke="#E85D04" stroke-width="5.5" stroke-linecap="round" />
+              </svg>
+            </span>
+            selamanya
+          </h1>
+          <p class="hero-desc">
+            GanzApps adalah tempat gudang berkumpulnya software open-source yang dikembangkan oleh banyak developer aktif di GitHub.
+          </p>
+          <div class="hero-actions">
+            <a href="#katalog" class="btn btn-primary">Jelajahi Software ↓</a>
+            <span class="hero-meta">Kurasi GitHub • 100% Open-Source</span>
+          </div>
+        </div>
+
+        <!-- AREA GAMBAR HERO -->
+        <div class="hero-visual" aria-label="Ilustrasi GanzApps">
+          <!-- Kamu dapat mengganti SVG di bawah dengan <img src="hero.png" alt="GanzApps Hero" class="hero-img"> -->
+          <div class="editorial-frame">
+            <div class="frame-topbar">
+              <span class="frame-tag">EDISI 2026 / GITHUB INDEX</span>
+              <span class="frame-dots" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </span>
+            </div>
+            <img src="image/heroimage.png" alt="GanzApps Hero" class="hero-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTIKEL / KATALOG SOFTWARE SECTION -->
+    <section class="catalog-section" id="katalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 / KATALOG APLIKASI</span>
+            <h2 class="section-title">Pilihan Software Open-Source</h2>
+          </div>
+          <p class="section-subtitle">
+            Alternatif gratis dan transparan untuk kebutuhan harianmu, langsung dari repositori GitHub resmi.
+          </p>
+        </div>
+
+        <!-- Grid Card Software (3 kolom Desktop, 2 kolom Mobile) -->
+        <div class="software-grid" id="software-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section class="about-section" id="about-me">
+      <div class="container about-grid">
+        <div class="about-label">
+          <span class="section-index">02 / ABOUT ME</span>
+          <h2 class="section-title">Kurasi oleh Ganzo Studio</h2>
+        </div>
+        <div class="about-body">
+          <p>
+            <strong>GanzApps</strong> lahir dari keinginan sederhana: membantu siapa saja menemukan software berkualitas tinggi tanpa harus terjebak biaya langganan mahal atau aplikasi tertutup yang penuh iklan.
+          </p>
+          <p>
+            Setiap aplikasi yang tampil di sini dipilih dari komunitas open-source aktif di GitHub, lengkap dengan informasi platform, spesifikasi teknis, dan tautan unduhan resmi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAKTIR SECTION -->
+    <section class="traktir-section" id="traktir">
+      <div class="container">
+        <div class="traktir-card">
+          <div class="traktir-brand">
+            <!-- Logo Saweria -->
+            <div class="saweria-badge" aria-label="Logo Saweria">
+              <img src="image/saweria.png" alt="Saweria Logo" class="saweria-logo">
+            </div>
+            <span class="section-index">03 / TRAKTIR KAMI</span>
+            <h2 class="traktir-title">Dukung Keberlangsungan GanzApps</h2>
+            <p class="traktir-desc">
+              Dukungan kalian semua akan menjadi semangat kami untuk terus berkembang dan update konten terbaru!
+            </p>
+          </div>
+          <div class="traktir-action">
+            <a
+              href="https://saweria.co/WahyuGanzo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-saweria"
+            >
+              Donasi Sekarang!
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">04 / FAQ</span>
+            <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>1. Apakah software open-source pasti aman?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Tidak. Software open-source tidak otomatis aman. Meskipun kode sumbernya terbuka dan dapat diperiksa oleh siapa saja, tetap ada risiko seperti celah keamanan, kode berbahaya, serta pembaruan yang tidak rutin. <strong>Intinya, open-source menawarkan transparansi, bukan jaminan keamanan.</strong> Keamanannya tetap bergantung pada kualitas kode, pengembang, audit keamanan, dan pemeliharaan software.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>2. Apakah GanzApps terafiliasi bersama developer aplikasi yang tersedia?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Tidak. GanzApps tidak terafiliasi langsung dengan developer. Kami menyediakan konten disini sesuai rekomendasi dari berbagai sumber dan forum, dan beberapa yang sudah kami gunakan sendiri.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>3. Siapa yang membuat website ini?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Ganzo Studio. Website ini dibangun oleh Tim Ganzo Studio. Seluruh informasi terbaru hanya akan di update di saluran media sosial resmi Ganzo Studio saja.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================
+       VIEW 2: HALAMAN PENJELASAN & DOWNLOAD SOFTWARE
+       ================================================= -->
+  <section id="detail-view" class="detail-view" hidden aria-live="polite">
+    <div class="container detail-container">
+      <div class="detail-nav">
+        <button type="button" class="btn-back" id="back-to-home">
+          ← Kembali ke Daftar Software
+        </button>
+      </div>
+
+      <!-- Konten detail software akan dirender otomatis oleh script.js -->
+      <article id="detail-content" class="detail-article"></article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand footer-brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="36" height="36" rx="10" fill="#141414" />
+              <path d="M27 15.5C25.5 13 22.9 11.5 19.8 11.5C15 11.5 11.5 15.1 11.5 20C11.5 24.9 15 28.5 19.9 28.5C24.7 28.5 28 25.3 28.3 20.5H20.5" stroke="#FAF9F5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="27.5" cy="12.5" r="3" fill="#E85D04" />
+            </svg>
+          </span>
+          <span class="brand-name">GanzApps</span>
+        </a>
+        <p class="footer-tagline">Gudang Software Open-source Terbaik!</p>
+      </div>
+
+      <p class="footer-copy">© 2026 Auvalys, dibuat oleh GANZO STUDIO.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
