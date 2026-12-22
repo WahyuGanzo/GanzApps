@@ -555,6 +555,401 @@ const SOFTWARE_DATA = [
     "downloadUrl": "https://spatialflow.go.altare.global/",
     "repoUrl": "https://github.com/MythicalSHUB/SpatialFlow"
 },
+{
+    "id": "net-merge",
+    "name": "net-merge",
+    "developer": "Rohit Mahto (@rohit267)",
+    "platforms": [
+        "android",
+        "windows",
+        "linux",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/net-merge/net-merge/main/docs/icon.png",
+    "description": "net-merge adalah perangkat lunak open-source gratis untuk menggabungkan seluruh koneksi internet yang tersedia pada perangkat secara bersamaan (Wi-Fi, Ethernet, data seluler, dan tethering/hotspot ponsel).\n\nSoftware ini bekerja menggunakan metode per-connection load balancing di tingkat sistem tanpa memerlukan akun, server perantara, VPN eksternal, maupun pengaturan proxy. Ketika aplikasi membuka banyak koneksi sekaligus—seperti unduhan game (Steam), browser, pembaruan sistem, cloud upload, download manager (IDM/ADM), atau torrent—net-merge menyebarkan koneksi tersebut ke semua adaptor jaringan agar total kecepatannya terakumulasi. Sebaliknya, satu koneksi tunggal tetap melewati satu jalur jaringan saja sehingga unduhan dengan satu koneksi tidak bertambah cepat.",
+    "features": [
+        "Penggabungan Multi-Adaptor Otomatis: Bekerja di tingkat sistem untuk semua aplikasi dengan dukungan protokol TCP, UDP, IPv4, dan IPv6 tanpa perlu konfigurasi proxy.",
+        "Penyeimbangan Cerdas & Fail-Safe: Jalur yang lebih cepat otomatis mendapat lebih banyak koneksi, jalur yang terputus tidak akan dikirimi lalu lintas hingga pulih, dan koneksi internet tetap berjalan normal meskipun net-merge mengalami crash.",
+        "Menu System Tray & Menu Bar: Menampilkan kecepatan real-time per adaptor dan total, ikon tipe adaptor (Wi-Fi, Ethernet, ponsel), deteksi nama ISP otomatis tanpa log (isp-api.net-merge.org), serta dukungan multibahasa (Inggris, Mandarin, Jepang, Prancis, Jerman, Spanyol).",
+        "Pembatasan Kecepatan (Speed Limit): Mengatur batas kecepatan unduh dan unggah per adaptor (mulai dari 0,1 Mbit/s hingga 100 Mbit/s atau Unlimited) melalui menu tray atau CLI (net-merge limit).",
+        "Game Mode: Memprioritaskan stabilitas dengan mengarahkan koneksi baru ke adaptor lain saat salah satu jalur sedang digunakan untuk bermain game atau panggilan.",
+        "Optimasi Hotspot Ponsel (Cool Down Phone): Mengurangi beban radio pada hotspot iPhone/ponsel agar tidak cepat panas, dilengkapi opsi pembatasan kecepatan sementara (20 Mbit/s) setelah penggunaan intensif.",
+        "Auto-Pause & Alias Adaptor: Otomatis menjeda penggabungan saat hanya ada satu koneksi aktif, serta mendukung pemberian nama kustom (alias) untuk setiap adaptor jaringan.",
+        "Ringan & Kustomisasi Internet Check: Penggunaan sumber daya rendah (~0,18 core CPU per 100 Mbit/s), opsi pemeriksaan koneksi via DNS kustom (termasuk AliDNS atau DNS router), serta notifikasi pembaruan otomatis."
+    ],
+    "compatibility": [
+        {
+            "platform": "windows",
+            "note": "Windows 10 / 11 (64-bit)"
+        },
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "linux",
+            "note": "AppImage, Flatpak, DEB"
+        },
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "0.4.7",
+        "tech": "Go / Golang (Go 1.27.4, golang.org/x/net)",
+        "license": "MIT",
+        "category": [
+            "Productivity"
+        ],
+        "repo": "https://github.com/net-merge/net-merge"
+    },
+    "downloadUrl": "https://net-merge.org/",
+    "repoUrl": "https://github.com/net-merge/net-merge"
+},
+{
+    "id": "upscayl",
+    "name": "Upscayl",
+    "developer": "Nayam Amarshe (@NayamAmarshe) dan TGS963 (@TGS963)",
+    "platforms": [
+        "windows",
+        "linux",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/upscayl/upscayl/refs/heads/main/build/icon.png",
+    "description": "Upscayl adalah perangkat lunak AI Image Upscaler gratis dan open-source untuk memperbesar serta meningkatkan kualitas gambar beresolusi rendah atau berpiksel menggunakan algoritma kecerdasan buatan. Software ini memanfaatkan model Real-ESRGAN dan arsitektur grafis Vulkan secara lokal di perangkat (bukan de-blur atau perbaikan fokus, melainkan merekonstruksi detail gambar resolusi rendah).",
+    "features": [
+        "AI Image Upscaling (peningkatan resolusi gambar berbasis AI)",
+        "Batch Upscayl (pemrosesan banyak gambar sekaligus)",
+        "Double Upscayl dan pengaturan skala/lebar kustom",
+        "Pilihan model AI bawaan (High Fidelity, Ultrasharp, Ultramix Balanced, Remacri, dll.)",
+        "Dukungan model AI kustom (Custom Models)",
+        "Lens Viewer dan tampilan perbandingan Before/After",
+        "Paste & Upscayl langsung dari clipboard",
+        "TTA Mode",
+        "Copy Metadata pada gambar hasil upscale",
+        "Pemilihan GPU manual (GPU ID)",
+        "Dukungan format gambar tambahan (termasuk JFIF)",
+        "Dukungan antarmuka multibahasa (termasuk Bahasa Indonesia, Inggris, Jepang, Mandarin, Prancis, Spanyol, Rusia, Portugis, dan Vietnam)",
+        "Panel statistik penggunaan dan informasi sistem (System Info & Logs)",
+        "Versi Command Line Interface (upscayl-ncnn)"
+    ],
+    "compatibility": [
+        {
+            "platform": "windows",
+            "note": "Windows 10 / 11 (64-bit)"
+        },
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "linux",
+            "note": "AppImage, Flatpak, DEB"
+        }
+    ],
+    "details": {
+        "version": "2.15.0",
+        "tech": "TypeScript",
+        "license": "GPL-3.0",
+        "category": [
+            "Utility"
+        ],
+        "repo": "https://github.com/upscayl/upscayl"
+    },
+    "downloadUrl": "https://upscayl.org/",
+    "repoUrl": "https://github.com/upscayl/upscayl"
+},
+{
+    "id": "appflowy",
+    "name": "AppFlowy",
+    "developer": "AppFlowy-IO",
+    "platforms": [
+        "android",
+        "windows",
+        "linux",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/refs/heads/main/frontend/resources/flowy_icons/40x/app_logo.svg",
+    "description": "AppFlowy adalah aplikasi ruang kerja kolaboratif berbasis AI (AI collaborative workspace) yang bersifat open-source dan dikenal sebagai alternatif terbuka untuk Notion. Aplikasi ini menyatukan manajemen proyek, dokumen, wiki tim, basis data, dan fitur AI dengan fokus pada privasi serta kendali penuh pengguna atas data mereka sendiri, termasuk opsi self-hosting.",
+    "features": [
+        "Ruang kerja kolaboratif berbasis AI (Ask AI, ringkasan AI, dan transkripsi/catatan rapat AI)",
+        "Editor dokumen berbasis blok untuk catatan dan laporan",
+        "Basis data (Databases) untuk tugas dan proyek dengan berbagai tampilan (Kanban Board, Gallery, List, Feed, Timeline, Dashboard, dan Linked database views)",
+        "Halaman baris basis data dengan komentar, riwayat, dan templat",
+        "Wiki tim dan tautan blok/halaman (Block links & Link to page)",
+        "Formulir (Forms) yang terhubung ke basis data",
+        "Ekspor PDF dan HTML",
+        "Pencarian lokal serta sinkronisasi cloud atau self-hosted",
+        "Dukungan multibahasa dan antarmuka yang dapat dikustomisasi"
+    ],
+    "compatibility": [
+        {
+            "platform": "windows",
+            "note": "Windows 10 / 11 (64-bit)"
+        },
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "linux",
+            "note": "AppImage, Flatpak, DEB"
+        },
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "0.15.3",
+        "tech": "Dart",
+        "license": "GPL-3.0",
+        "category": [
+            "Productivity"
+        ],
+        "repo": "https://github.com/AppFlowy-IO/AppFlowy"
+    },
+    "downloadUrl": "https://appflowy.com/",
+    "repoUrl": "https://github.com/AppFlowy-IO/AppFlowy"
+},
+{
+    "id": "recordly",
+    "name": "Recordly",
+    "developer": "Young Yu Chen",
+    "platforms": [
+        "windows",
+        "linux",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/webadderallorg/Recordly/main/docs/media/recordly-app-fade.png",
+    "description": "Recordly adalah aplikasi perekam layar (screen recorder / screen studio) open-source untuk membuat video demo dan walkthrough yang rapi tanpa perlu keahlian video editing yang rumit. Setelah perekaman selesai, aplikasi ini secara otomatis menerapkan efek visual seperti zoom berbasis aktivitas kursor, latar belakang, serta efek kursor agar hasil rekaman tampak seperti video presentasi atau demo produk yang terpoles.",
+    "features": [
+        "Perekaman layar penuh, satu jendela, atau area tertentu (dengan opsi webcam, mikrofon, dan audio sistem)",
+        "Auto-zoom otomatis berdasarkan pergerakan kursor serta zoom manual atau penanda hotkey saat merekam",
+        "Efek kursor (penghalusan gerakan, motion blur, click bounce, loop cursor, serta efek klik ripple, spotlight, burst, dan rings)",
+        "Kustomisasi latar belakang (wallpaper, gradien, warna solid, gambar, atau video), padding, sudut membulat, bayangan, serta webcam overlay",
+        "Timeline editing (pemotongan klip, speed up/slow down, split clip, undo/redo, serta penyimpanan proyek .recordly)",
+        "Anotasi teks, panah, gambar, dan efek blur",
+        "Auto redact (deteksi otomatis email, nomor telepon, wajah, atau teks untuk penyamaran di macOS)",
+        "Captions / takarir otomatis di perangkat dan pengaturan trek audio (mikrofon vs. audio sistem)",
+        "Ekspor ke MP4 atau GIF serta pembuatan tautan berbagi (share links) dengan komentar"
+    ],
+    "compatibility": [
+        {
+            "platform": "windows",
+            "note": "Windows 10 / 11 (64-bit)"
+        },
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "linux",
+            "note": "AppImage, Flatpak, DEB"
+        }
+    ],
+    "details": {
+        "version": "2.0.10",
+        "tech": "TypeScript",
+        "license": "GPL-3.0",
+        "category": [
+            "Productivity"
+        ],
+        "repo": "https://github.com/webadderallorg/recordly"
+    },
+    "downloadUrl": "https://recordly.dev/",
+    "repoUrl": "https://github.com/webadderallorg/recordly"
+},
+{
+    "id": "MoneyPrinterTurbo",
+    "name": "MoneyPrinterTurbo",
+    "developer": "harry0703",
+    "platforms": [
+        "windows",
+        "linux",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/harry0703/MoneyPrinterTurbo/refs/heads/main/desktop/ui/icon.png",
+    "description": "MoneyPrinterTurbo adalah perangkat lunak open-source pembuat video pendek HD otomatis (all-in-one AI short video generator) berbasis AI dan alur kerja otomatisasi. Cukup dengan memasukkan topik atau kata kunci, aplikasi ini secara otomatis membuat naskah/skrip video menggunakan LLM, mencocokkan atau menghasilkan materi video, membuat sulih suara (voiceover), menghasilkan takarir/subtitle, menambahkan musik latar, lalu menggabungkannya menjadi video pendek siap pakai untuk TikTok, YouTube Shorts, maupun Instagram Reels.",
+    "features": [
+        "Pembuatan skrip video otomatis dengan dukungan banyak penyedia LLM (OpenAI, Claude, Gemini, DeepSeek, Kimi, dll.)",
+        "Pencarian materi video otomatis dan integrasi AI text-to-video (Seedance, Wan, MiniMax, HiAPI, Modelflare, ImagineArt, dll.)",
+        "Sulih suara otomatis (Text-to-Speech) dengan pencarian dan filter suara (voice picker)",
+        "Pembuatan serta koreksi takarir/subtitle otomatis (berbasis Whisper & SRT) dengan kustomisasi font",
+        "Penambahan musik latar dan penggabungan (rendering) video HD otomatis",
+        "Pembuatan video secara massal (batch generation) dan pemantauan progres serta riwayat tugas (task history)",
+        "Antarmuka fleksibel melalui WebUI, aplikasi Desktop, REST API, dan CLI"
+    ],
+    "compatibility": [
+        {
+            "platform": "windows",
+            "note": "Windows 10 / 11 (64-bit)"
+        },
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "linux",
+            "note": "AppImage, Flatpak, DEB"
+        }
+    ],
+    "details": {
+        "version": "1.3.13",
+        "tech": "Python",
+        "license": "MIT",
+        "category": [
+            "Productivity"
+        ],
+        "repo": "https://github.com/harry0703/MoneyPrinterTurbo"
+    },
+    "downloadUrl": "https://github.com/harry0703/MoneyPrinterTurbo/releases",
+    "repoUrl": "https://github.com/harry0703/MoneyPrinterTurbo"
+},
+{
+    "id": "iDroid",
+    "name": "iDroid",
+    "developer": "tiann",
+    "platforms": [
+        "android"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/tiann/iDroid/main/assets/idroid-logo.svg",
+    "description": "iDroid adalah perangkat lunak open-source untuk menjalankan sistem operasi iOS asli tanpa modifikasi secara native di perangkat Android di dalam sebuah aplikasi biasa. Aplikasi ini tidak memerlukan root, flashing, emulasi CPU, maupun hypervisor. Karena Android dan iPhone sama-sama menggunakan arsitektur arm64, iDroid hanya menggantikan kernel XNU milik Apple dengan komponen kecil bernama ikernel, sementara firmware iOS diunduh langsung dari server Apple oleh pengguna (iDroid tidak menyertakan perangkat lunak milik Apple).",
+    "features": [
+        "Menjalankan iOS secara native di dalam aplikasi Android biasa tanpa root, flashing, atau emulasi CPU",
+        "Akselerasi grafis perangkat keras (Metal ke Vulkan) hingga 120 FPS dengan opsi fallback CPU rendering",
+        "Tampilan layar penuh (edge-to-edge), gestur sentuh iOS, dukungan tombol volume Android, serta output audio",
+        "Eksposur perangkat keras langsung untuk sensor gerak (akselerometer, giroskop, magnetometer), sensor cahaya sekitar, Night Shift, dan True Tone",
+        "Berbagi koneksi internet dari perangkat Android",
+        "Instalasi aplikasi .ipa dan .tipa yang tidak terenkripsi ke Home Screen (termasuk lewat iDroid Assistant)",
+        "Berbagi dan menjelajahi folder Android dari aplikasi Files di iOS (eksperimental)",
+        "Dukungan perangkat eksternal: hingga 8 keyboard fisik, 8 mouse, dan 4 game controller (termasuk Joy-Con, DualShock 4, dan DualSense)",
+        "Unduhan firmware otomatis dari server Apple atau penggunaan file .ipsw lokal",
+        "Dukungan build dan eksekusi ikernel pada kontainer Docker Linux arm64"
+    ],
+    "compatibility": [
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "0.11.0",
+        "tech": "ikernel",
+        "license": "GPL-3.0",
+        "category": [
+            "Productivity"
+        ],
+        "repo": "https://github.com/tiann/iDroid"
+    },
+    "downloadUrl": "https://idroid.run/",
+    "repoUrl": "https://github.com/tiann/iDroid"
+},
+{
+    "id": "Concat",
+    "name": "Concat",
+    "developer": "jub0t",
+    "platforms": [
+        "android",
+        "windows",
+        "linux",
+        "macos"
+    ],
+    "logoUrl": "https://camo.githubusercontent.com/940388030d1dd7b988113ab75968a88b05c2ca49c207e9fda667a9fd2fb7b6e8/68747470733a2f2f63646e2e6a7364656c6976722e6e65742f67682f6a756230742f436f6e636174406d61696e2f6173736574732f636f6e6361742d6d61726b2d6461726b2e706e67",
+    "description": "Concat adalah perangkat lunak editor video gratis, open-source, dan lintas platform yang dikembangkan sebagai alternatif terbuka untuk CapCut. Aplikasi ini berjalan 100% lokal (offline-first) tanpa watermark, tanpa akun, dan tanpa langganan—termasuk seluruh model AI bawaannya sehingga rekaman pengguna tidak pernah diunggah ke server. Selain pengeditan manual untuk konten seperti TikTok, Reels, Shorts, dan YouTube, Concat juga dilengkapi server MCP (Model Context Protocol) dan JSON-RPC API agar agen AI maupun skrip dapat mengedit video secara otomatis.",
+    "features": [
+        "Tanpa watermark, tanpa akun, tanpa paywall, dan 100% lokal (offline)",
+        "Auto-captions (takarir otomatis di perangkat)",
+        "Voice isolation (pemisahan suara dari musik/kebisingan)",
+        "Text-to-speech dan voice cloning lokal (desktop)",
+        "Background removal, chroma key, dan masks berlapis",
+        "Animasi In, Out, dan Loop",
+        "100+ efek, filter, transisi, dan 25 efek suara",
+        "Keyframes dengan curve editor bawaan",
+        "Speed ramps, freeze frames, dan reverse",
+        "Enhance (hingga 2K) dan Stabilize video",
+        "Multi-track & multi-timeline (split, trim, ripple, merge, magnetic timeline, dan proxies bawaan)",
+        "Judul (titles) dan bentuk (shapes) dengan dukungan emoji warna serta preset multibahasa",
+        "Voiceover, pembersihan audio otomatis (denoise, enhance, loudness), dan efek suara",
+        "Ekspor H.264, HEVC, dan AV1 hingga 4K 60 FPS (warna 10-bit)",
+        "Otomatisasi melalui server MCP bawaan (concat --mcp), JSON-RPC API, dan CLI",
+        "Dukungan 27 bahasa antarmuka (termasuk Bahasa Indonesia)"
+    ],
+    "compatibility": [
+        {
+            "platform": "windows",
+            "note": "Windows 10 / 11 (64-bit)"
+        },
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "linux",
+            "note": "AppImage, Flatpak, DEB"
+        },
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "v0.2.14 (status Beta)",
+        "tech": "Python",
+        "license": "MIT",
+        "category": [
+            "Design"
+        ],
+        "repo": "https://github.com/jub0t/concat"
+    },
+    "downloadUrl": "https://concatapp.com/",
+    "repoUrl": "https://github.com/jub0t/concat"
+},
+{
+    "id": "NewPipe",
+    "name": "NewPipe",
+    "developer": "TeamNewPipe",
+    "platforms": [
+        "android"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/TeamNewPipe/NewPipe/dev/assets/new_pipe_icon_5.png",
+    "description": "NewPipe adalah aplikasi front-end streaming yang ringan, bebas (libre), dan open-source untuk Android. Aplikasi ini mendukung berbagai layanan video dan audio seperti YouTube, YouTube Music, PeerTube, Bandcamp, SoundCloud, dan media.ccc.de. NewPipe bekerja dengan mengambil data dari API resmi layanan terkait atau melakukan parsing situs web/API internal apabila API resminya dibatasi, sehingga pengguna tidak perlu masuk ke akun mana pun. Karena tidak menggunakan pustaka berpemilik seperti Google Play Services, NewPipe mengutamakan privasi dan dapat dijalankan pada perangkat atau custom ROM tanpa aplikasi Google.",
+    "features": [
+        "Menonton video hingga resolusi 4K",
+        "Pemutaran audio di latar belakang (background playback)",
+        "Mode Popup (pemutar mengambang / Picture-in-Picture)",
+        "Menonton siaran langsung (live streams)",
+        "Menampilkan/menyembunyikan takarir (subtitles/closed captions)",
+        "Pencarian video, audio, kanal, playlist, dan album (dengan filter bahasa konten untuk YouTube)",
+        "Antrean video (enqueue) dan pembuatan/pengelolaan playlist lokal maupun remote",
+        "Berlangganan kanal tanpa akun serta notifikasi video baru",
+        "Pembuatan grup kanal (channel groups) dan umpan video (feeds)",
+        "Menampilkan/menyembunyikan deskripsi, tag, video terkait, dan komentar",
+        "Melihat dan mencari riwayat tontonan (watch history)",
+        "Mengunduh video, audio, dan takarir (subtitles)",
+        "Membuka pemutaran di Kodi",
+        "Opsi menonton atau memblokir konten dengan batasan usia",
+        "Cadangkan dan pulihkan (backup & restore) basis data lokal (riwayat, langganan, dan playlist)"
+    ],
+    "compatibility": [
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "v0.29.3 (status Beta)",
+        "tech": "Java",
+        "license": "GPL-3.0",
+        "category": [
+            "Utility"
+        ],
+        "repo": "https://github.com/teamnewpipe/newpipe"
+    },
+    "downloadUrl": "https://newpipe.net/",
+    "repoUrl": "https://github.com/teamnewpipe/newpipe"
+},
 
 ];
 
