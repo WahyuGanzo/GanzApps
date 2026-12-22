@@ -1,22 +1,28 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <link rel="icon" href="/image/heroimage.png" type="image/png" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF9F5" />
   <title>GanzApps — Gudang Software Open-source Terbaik!</title>
   <meta name="description" content="GanzApps adalah tempat gudang berkumpulnya software open-source yang dikembangkan oleh banyak developer aktif di GitHub." />
+
+  <!-- Favicon Inline SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' rx='10' fill='%23141414'/%3E%3Cpath d='M27 15.5C25.5 13 22.9 11.5 19.8 11.5C15 11.5 11.5 15.1 11.5 20C11.5 24.9 15 28.5 19.9 28.5C24.7 28.5 28 25.3 28.3 20.5H20.5' fill='none' stroke='%23FAF9F5' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='27.5' cy='12.5' r='3' fill='%23E85D04'/%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Baloo 2 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Skip Link Aksesibilitas -->
+  <a href="#home-view" class="skip-link">Lewati ke konten utama</a>
+
   <!-- HEADER -->
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#home" class="brand" id="brand-logo" aria-label="GanzApps Beranda">
         <span class="brand-mark" aria-hidden="true">
@@ -29,7 +35,7 @@
         <span class="brand-name">GanzApps</span>
       </a>
 
-      <!-- Navigation Desktop & Mobile -->
+      <!-- Navigasi Desktop & Mobile -->
       <nav class="main-nav" id="main-nav" aria-label="Navigasi Utama">
         <ul class="nav-list">
           <li><a href="#whats-this" class="nav-link">What's this?</a></li>
@@ -39,7 +45,7 @@
         </ul>
       </nav>
 
-      <!-- Hamburger Button (Mobile) -->
+      <!-- Tombol Hamburger (Mobile) -->
       <button
         class="hamburger"
         id="hamburger-btn"
@@ -58,7 +64,7 @@
   <!-- =========================
        VIEW 1: LAYAR UTAMA
        ========================= -->
-  <main id="home-view">
+  <main id="home-view" tabindex="-1">
     <!-- HERO SECTION -->
     <section class="hero-section" id="whats-this">
       <div class="container hero-grid">
@@ -79,13 +85,13 @@
           </p>
           <div class="hero-actions">
             <a href="#katalog" class="btn btn-primary">Jelajahi Software ↓</a>
-            <span class="hero-meta">Kurasi GitHub • 100% Open-Source</span>
+            <span class="hero-meta">Kurasi GitHub • Open-Source</span>
           </div>
         </div>
 
         <!-- AREA GAMBAR HERO -->
-        <div class="hero-visual" aria-label="Ilustrasi GanzApps">
-          <!-- Kamu dapat mengganti SVG di bawah dengan <img src="hero.png" alt="GanzApps Hero" class="hero-img"> -->
+        <div class="hero-visual">
+          <!-- Ganti elemen <svg class="hero-illustration">...</svg> dengan <img src="assets/hero.png" alt="Ilustrasi GanzApps" class="hero-img"> jika memakai file gambar sendiri -->
           <div class="editorial-frame">
             <div class="frame-topbar">
               <span class="frame-tag">EDISI 2026 / GITHUB INDEX</span>
@@ -99,7 +105,7 @@
       </div>
     </section>
 
-    <!-- ARTIKEL / KATALOG SOFTWARE SECTION -->
+    <!-- ARTIKEL / KATALOG SOFTWARE UTAMA -->
     <section class="catalog-section" id="katalog">
       <div class="container">
         <div class="section-header">
@@ -112,8 +118,15 @@
           </p>
         </div>
 
-        <!-- Grid Card Software (3 kolom Desktop, 2 kolom Mobile) -->
+        <!-- Grid Software (3 kolom Desktop, 2 kolom Mobile) -->
         <div class="software-grid" id="software-grid" aria-live="polite"></div>
+
+        <!-- Tombol Menuju Halaman katalog.html -->
+        <div class="catalog-more" id="catalog-more">
+          <a href="katalog.html" class="btn btn-outline see-more-btn">
+            Lihat selengkapnya →
+          </a>
+        </div>
       </div>
     </section>
 
@@ -140,7 +153,6 @@
       <div class="container">
         <div class="traktir-card">
           <div class="traktir-brand">
-            <!-- Logo Saweria -->
             <div class="saweria-badge" aria-label="Logo Saweria">
               <img src="image/saweria.png" alt="Saweria Logo" class="saweria-logo">
             </div>
@@ -151,8 +163,9 @@
             </p>
           </div>
           <div class="traktir-action">
+            <!-- Ganti URL saweria.co dengan tautan halaman Saweria kamu -->
             <a
-              href="https://saweria.co/WahyuGanzo"
+              href="https://saweria.co/"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-saweria"
@@ -176,11 +189,11 @@
 
         <div class="faq-list" id="faq-list">
           <article class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-1">
               <span>1. Apakah software open-source pasti aman?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer" hidden>
+            <div class="faq-answer" id="faq-answer-1" hidden>
               <p>
                 Tidak. Software open-source tidak otomatis aman. Meskipun kode sumbernya terbuka dan dapat diperiksa oleh siapa saja, tetap ada risiko seperti celah keamanan, kode berbahaya, serta pembaruan yang tidak rutin. <strong>Intinya, open-source menawarkan transparansi, bukan jaminan keamanan.</strong> Keamanannya tetap bergantung pada kualitas kode, pengembang, audit keamanan, dan pemeliharaan software.
               </p>
@@ -188,11 +201,11 @@
           </article>
 
           <article class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-2">
               <span>2. Apakah GanzApps terafiliasi bersama developer aplikasi yang tersedia?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer" hidden>
+            <div class="faq-answer" id="faq-answer-2" hidden>
               <p>
                 Tidak. GanzApps tidak terafiliasi langsung dengan developer. Kami menyediakan konten disini sesuai rekomendasi dari berbagai sumber dan forum, dan beberapa yang sudah kami gunakan sendiri.
               </p>
@@ -200,11 +213,11 @@
           </article>
 
           <article class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-3">
               <span>3. Siapa yang membuat website ini?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer" hidden>
+            <div class="faq-answer" id="faq-answer-3" hidden>
               <p>
                 Ganzo Studio. Website ini dibangun oleh Tim Ganzo Studio. Seluruh informasi terbaru hanya akan di update di saluran media sosial resmi Ganzo Studio saja.
               </p>
@@ -218,7 +231,7 @@
   <!-- =================================================
        VIEW 2: HALAMAN PENJELASAN & DOWNLOAD SOFTWARE
        ================================================= -->
-  <section id="detail-view" class="detail-view" hidden aria-live="polite">
+  <section id="detail-view" class="detail-view" hidden aria-live="polite" tabindex="-1">
     <div class="container detail-container">
       <div class="detail-nav">
         <button type="button" class="btn-back" id="back-to-home">
@@ -226,7 +239,7 @@
         </button>
       </div>
 
-      <!-- Konten detail software akan dirender otomatis oleh script.js -->
+      <!-- Konten detail software dirender dinamis oleh script.js -->
       <article id="detail-content" class="detail-article"></article>
     </div>
   </section>
@@ -235,7 +248,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a href="#home" class="brand footer-brand-link">
+        <a href="#home" class="brand footer-brand-link" aria-label="GanzApps Beranda">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="2" y="2" width="36" height="36" rx="10" fill="#141414" />

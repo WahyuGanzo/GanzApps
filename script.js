@@ -1,6 +1,11 @@
 /* =========================================================
-   GANZAPPS — DATA SOFTWARE, ROUTING HALAMAN DETAIL & INTERAKSI
+   GANZAPPS — DATA SOFTWARE TERPUSAT & LOGIKA SEMUA HALAMAN
+   Dipakai bersama oleh index.html dan katalog.html
    ========================================================= */
+
+// Jumlah card yang ditampilkan di halaman beranda (index.html)
+// Jika total SOFTWARE_DATA > HOME_SOFTWARE_LIMIT, tombol "Lihat selengkapnya" otomatis muncul
+const HOME_SOFTWARE_LIMIT = 3;
 
 // Ikon SVG Platform (Android, Linux, Windows, Apple)
 const PLATFORM_ICONS = {
@@ -22,7 +27,12 @@ const PLATFORM_ICONS = {
   }
 };
 
-// Daftar Software Open-Source dari GitHub
+/*
+ * DATA SOFTWARE CONTOH
+ * - Isi "logoUrl" dengan URL gambar logo (atau path lokal seperti "assets/logo.png").
+ *   Jika "logoUrl" dikosongkan, website otomatis memakai "logoSvg" (atau inisial nama aplikasi).
+ * - Periksa dan perbarui nomor versi, tautan rilis, dan lisensi langsung dari halaman GitHub masing-masing.
+ */
 const SOFTWARE_DATA = [
   {
     id: 'localsend',
@@ -950,118 +960,201 @@ const SOFTWARE_DATA = [
     "downloadUrl": "https://newpipe.net/",
     "repoUrl": "https://github.com/teamnewpipe/newpipe"
 },
-
 ];
 
 /* =========================================================
-   ELEMENT REFERENCES
+   ELEMENT REFERENCES & DETEKSI HALAMAN
    ========================================================= */
-
 const softwareGrid = document.getElementById('software-grid');
+const catalogMore = document.getElementById('catalog-more');
+const allSoftwareGrid = document.getElementById('all-software-grid');
+const catalogCount = document.getElementById('catalog-count');
+const catalogEmpty = document.getElementById('catalog-empty');
+const catalogSearchInput = document.getElementById('catalog-search');
+const filterButtons = document.querySelectorAll('.filter-pill');
+const resetFiltersBtn = document.getElementById('reset-filters');
+
 const homeView = document.getElementById('home-view');
 const detailView = document.getElementById('detail-view');
 const detailContent = document.getElementById('detail-content');
 const backToHomeBtn = document.getElementById('back-to-home');
 
+const siteHeader = document.getElementById('site-header');
 const hamburgerBtn = document.getElementById('hamburger-btn');
 const mainNav = document.getElementById('main-nav');
 const navLinks = document.querySelectorAll('.nav-link');
 const brandLinks = document.querySelectorAll('.brand');
 
-/* =========================================================
-   RENDER KATALOG SOFTWARE (HALAMAN UTAMA)
-   ========================================================= */
+const isHomePage = Boolean(homeView && detailView);
+const isCatalogPage = Boolean(allSoftwareGrid);
 
-function renderPlatformBadges(platforms) {
+let activePlatform = 'all';
+let searchQuery = '';
+
+/* =========================================================
+   HELPER KEAMANAN & RENDER
+   ========================================================= */
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeUrl(url) {
+  const trimmed = String(url ?? '').trim();
+  if (!trimmed) return '#';
+  if (/^(https?:\/\/|\/|\.\/|\.\.\/|#)/i.test(trimmed)) {
+    return trimmed;
+  }
+  // Terima path relatif sederhana (misal: assets/logo.png) jika tidak memakai skema berbahaya
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
+    return trimmed;
+  }
+  return '#';
+}
+
+function renderPlatformBadges(platforms = []) {
   return platforms
     .map((key) => {
       const platform = PLATFORM_ICONS[key];
       if (!platform) return '';
-      return `<span class="platform-icon" title="${platform.label}" aria-label="${platform.label}">${platform.svg}</span>`;
+      const label = escapeHtml(platform.label);
+      return `<span class="platform-icon" title="${label}" aria-label="${label}">${platform.svg}</span>`;
     })
     .join('');
 }
 
 function renderAppLogo(app) {
-  const initial = app.name.charAt(0).toUpperCase();
+  const name = escapeHtml(app.name);
+  const initial = app.name ? escapeHtml(app.name.charAt(0).toUpperCase()) : '?';
+  const logoUrl = app.logoUrl ? safeUrl(app.logoUrl) : '';
+
+  if (logoUrl && logoUrl !== '#') {
+    return `
+      <img
+        src="${escapeHtml(logoUrl)}"
+        alt="Logo ${name}"
+        class="app-logo-img"
+        data-initial="${initial}"
+        loading="lazy"
+      />
+    `;
+  }
+
+  return app.logoSvg || `<span class="logo-fallback" aria-hidden="true">${initial}</span>`;
+}
+
+function bindLogoFallbacks(container) {
+  container.querySelectorAll('img.app-logo-img').forEach((img) => {
+    img.addEventListener(
+      'error',
+      () => {
+        const fallback = document.createElement('span');
+        fallback.className = 'logo-fallback';
+        fallback.setAttribute('aria-hidden', 'true');
+        fallback.textContent = img.dataset.initial || '?';
+        img.replaceWith(fallback);
+      },
+      { once: true }
+    );
+  });
+}
+
+function createSoftwareCard(app, fromCatalog = false) {
+  const encodedId = encodeURIComponent(app.id);
+  const detailHref = fromCatalog
+    ? `index.html?from=katalog#app/${encodedId}`
+    : window.location.search
+      ? `index.html#app/${encodedId}`
+      : `#app/${encodedId}`;
+
   return `
-    <img
-      src="${app.logoUrl}"
-      alt="Logo ${app.name}"
-      class="app-logo-img"
-      loading="lazy"
-      onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'logo-fallback', textContent: '${initial}' }))"
-    />
+    <article class="software-card">
+      <div class="card-top">
+        <div class="card-logo">
+          ${renderAppLogo(app)}
+        </div>
+        <h3 class="card-name">${escapeHtml(app.name)}</h3>
+        <p class="card-dev">oleh ${escapeHtml(app.developer)}</p>
+      </div>
+
+      <div class="card-bottom">
+        <div class="platform-list" aria-label="Platform yang didukung">
+          ${renderPlatformBadges(app.platforms)}
+        </div>
+        <a href="${detailHref}" class="btn btn-primary card-download-btn">
+          Download
+        </a>
+      </div>
+    </article>
   `;
 }
 
-
+/* =========================================================
+   LOGIKA HALAMAN BERANDA (index.html)
+   ========================================================= */
 function renderSoftwareGrid() {
-  softwareGrid.innerHTML = SOFTWARE_DATA.map(
-    (app) => `
-      <article class="software-card">
-        <div class="card-top">
-          <div class="card-logo" aria-hidden="true">
-            ${renderAppLogo(app)}
-          </div>
-          <h3 class="card-name">${app.name}</h3>
-          <p class="card-dev">oleh ${app.developer}</p>
-        </div>
+  if (!softwareGrid) return;
 
-        <div class="card-bottom">
-          <div class="platform-list" aria-label="Platform yang didukung">
-            ${renderPlatformBadges(app.platforms)}
-          </div>
-          <a href="#app/${app.id}" class="btn btn-primary card-download-btn">
-            Download
-          </a>
-        </div>
-      </article>
-    `
-  ).join('');
+  const featuredApps = SOFTWARE_DATA.slice(0, HOME_SOFTWARE_LIMIT);
+  softwareGrid.innerHTML = featuredApps
+    .map((app) => createSoftwareCard(app, false))
+    .join('');
+  bindLogoFallbacks(softwareGrid);
+
+  if (catalogMore) {
+    catalogMore.hidden = SOFTWARE_DATA.length <= HOME_SOFTWARE_LIMIT;
+  }
 }
 
-/* =========================================================
-   RENDER HALAMAN DETAIL & DOWNLOAD SOFTWARE
-   ========================================================= */
+function isOpenedFromCatalog() {
+  return new URLSearchParams(window.location.search).get('from') === 'katalog';
+}
 
 function renderDetailPage(appId) {
-  const app = SOFTWARE_DATA.find((item) => item.id === appId);
+  if (!isHomePage || !detailContent) return;
 
+  const app = SOFTWARE_DATA.find((item) => item.id === appId);
   if (!app) {
     showHomeView();
     return;
   }
 
+  const downloadHref = escapeHtml(safeUrl(app.downloadUrl));
+  const repoHref = escapeHtml(safeUrl(app.repoUrl));
+
   detailContent.innerHTML = `
     <header class="detail-header">
-      <div class="detail-logo" aria-hidden="true">
+      <div class="detail-logo">
         ${renderAppLogo(app)}
       </div>
-      <h1 class="detail-name">${app.name}</h1>
-      <p class="detail-dev">Dikembangkan oleh ${app.developer}</p>
+      <h1 class="detail-name">${escapeHtml(app.name)}</h1>
+      <p class="detail-dev">Dikembangkan oleh ${escapeHtml(app.developer)}</p>
     </header>
 
     <section class="detail-block">
       <h2 class="detail-block-title">Penjelasan & Fitur Utama</h2>
-      <p class="detail-summary">${app.description}</p>
+      <p class="detail-summary">${escapeHtml(app.description)}</p>
       <ul class="feature-list">
-        ${app.features.map((feat) => `<li>${feat}</li>`).join('')}
+        ${(app.features || []).map((feat) => `<li>${escapeHtml(feat)}</li>`).join('')}
       </ul>
     </section>
 
     <section class="detail-block">
       <h2 class="detail-block-title">Kompatibilitas Platform</h2>
       <div class="compat-grid">
-        ${app.compatibility
+        ${(app.compatibility || [])
           .map((item) => {
             const p = PLATFORM_ICONS[item.platform];
             return `
               <div class="compat-item">
                 <span class="platform-icon" aria-hidden="true">${p ? p.svg : ''}</span>
                 <div>
-                  <strong>${p ? p.label : item.platform}</strong>
-                  <span>${item.note}</span>
+                  <strong>${escapeHtml(p ? p.label : item.platform)}</strong>
+                  <span>${escapeHtml(item.note)}</span>
                 </div>
               </div>
             `;
@@ -1074,43 +1167,47 @@ function renderDetailPage(appId) {
       <h2 class="detail-block-title">Detail Aplikasi</h2>
       <div class="spec-grid">
         <div class="spec-cell">
-          <span class="spec-label">Versi Terbaru</span>
-          <span class="spec-value">${app.details.version}</span>
+          <span class="spec-label">Versi</span>
+          <span class="spec-value">${escapeHtml(app.details?.version || '-')}</span>
         </div>
         <div class="spec-cell">
           <span class="spec-label">Teknologi Digunakan</span>
-          <span class="spec-value">${app.details.tech}</span>
+          <span class="spec-value">${escapeHtml(app.details?.tech || '-')}</span>
         </div>
         <div class="spec-cell">
           <span class="spec-label">Lisensi</span>
-          <span class="spec-value">${app.details.license}</span>
+          <span class="spec-value">${escapeHtml(app.details?.license || '-')}</span>
         </div>
         <div class="spec-cell">
           <span class="spec-label">Kategori</span>
-          <span class="spec-value">${app.details.category}</span>
+          <span class="spec-value">${escapeHtml(app.details?.category || '-')}</span>
         </div>
         <div class="spec-cell">
           <span class="spec-label">Developer</span>
-          <span class="spec-value">${app.developer}</span>
+          <span class="spec-value">${escapeHtml(app.developer)}</span>
         </div>
         <div class="spec-cell">
           <span class="spec-label">Repositori GitHub</span>
-          <span class="spec-value">${app.details.repo}</span>
+          <span class="spec-value">
+            <a href="${repoHref}" target="_blank" rel="noopener noreferrer" class="spec-link">
+              ${escapeHtml(app.details?.repo || app.repoUrl)}
+            </a>
+          </span>
         </div>
       </div>
     </section>
 
     <div class="detail-cta">
       <a
-        href="${app.downloadUrl}"
+        href="${downloadHref}"
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn-primary detail-download-btn"
       >
-        Download ${app.name} (${app.details.version}) ↗
+        Download ${escapeHtml(app.name)} ↗
       </a>
       <a
-        href="${app.repoUrl}"
+        href="${repoHref}"
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn-outline"
@@ -1120,6 +1217,14 @@ function renderDetailPage(appId) {
     </div>
   `;
 
+  bindLogoFallbacks(detailContent);
+
+  if (backToHomeBtn) {
+    backToHomeBtn.textContent = isOpenedFromCatalog()
+      ? '← Kembali ke Semua Software'
+      : '← Kembali ke Daftar Software';
+  }
+
   homeView.hidden = true;
   detailView.hidden = false;
   document.title = `${app.name} — Download di GanzApps`;
@@ -1127,6 +1232,8 @@ function renderDetailPage(appId) {
 }
 
 function showHomeView(targetSectionId = null) {
+  if (!isHomePage) return;
+
   detailView.hidden = true;
   homeView.hidden = false;
   document.title = 'GanzApps — Gudang Software Open-source Terbaik!';
@@ -1143,21 +1250,25 @@ function showHomeView(targetSectionId = null) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* =========================================================
-   HASH ROUTER
-   ========================================================= */
-
 function handleRoute() {
+  if (!isHomePage) return;
+
   const hash = window.location.hash;
 
   if (hash.startsWith('#app/')) {
-    const appId = hash.replace('#app/', '').trim();
+    const rawId = hash.slice('#app/'.length).trim();
+    let appId = rawId;
+    try {
+      appId = decodeURIComponent(rawId);
+    } catch {
+      appId = rawId;
+    }
     renderDetailPage(appId);
     return;
   }
 
   if (hash && hash !== '#home') {
-    const sectionId = hash.replace('#', '');
+    const sectionId = hash.slice(1);
     showHomeView(sectionId);
     return;
   }
@@ -1165,36 +1276,90 @@ function handleRoute() {
   showHomeView();
 }
 
-window.addEventListener('hashchange', handleRoute);
+/* =========================================================
+   LOGIKA HALAMAN SEMUA KATALOG (katalog.html)
+   ========================================================= */
+function renderAllCatalog() {
+  if (!allSoftwareGrid) return;
 
-backToHomeBtn.addEventListener('click', () => {
-  window.location.hash = '#katalog';
-});
+  const query = searchQuery.trim().toLowerCase();
 
-brandLinks.forEach((link) => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    closeMobileMenu();
-    history.pushState(null, '', '#home');
-    showHomeView();
+  const filteredApps = SOFTWARE_DATA.filter((app) => {
+    const matchPlatform =
+      activePlatform === 'all' || (app.platforms || []).includes(activePlatform);
+    const matchQuery =
+      !query ||
+      (app.name || '').toLowerCase().includes(query) ||
+      (app.developer || '').toLowerCase().includes(query) ||
+      (app.details?.category || '').toLowerCase().includes(query);
+
+    return matchPlatform && matchQuery;
   });
-});
+
+  if (catalogCount) {
+    catalogCount.textContent = `Menampilkan ${filteredApps.length} dari ${SOFTWARE_DATA.length} software yang tersedia.`;
+  }
+
+  allSoftwareGrid.innerHTML = filteredApps
+    .map((app) => createSoftwareCard(app, true))
+    .join('');
+  bindLogoFallbacks(allSoftwareGrid);
+
+  if (catalogEmpty) {
+    catalogEmpty.hidden = filteredApps.length > 0;
+  }
+}
+
+function setActiveFilterPill(targetPlatform) {
+  activePlatform = targetPlatform;
+  filterButtons.forEach((btn) => {
+    const active = btn.dataset.platform === targetPlatform;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
 
 /* =========================================================
-   MOBILE HAMBURGER MENU
+   MOBILE HAMBURGER MENU (BERLAKU DI SEMUA HALAMAN)
    ========================================================= */
-
 function closeMobileMenu() {
+  if (!mainNav || !hamburgerBtn) return;
   mainNav.classList.remove('is-open');
   hamburgerBtn.classList.remove('is-active');
   hamburgerBtn.setAttribute('aria-expanded', 'false');
+  hamburgerBtn.setAttribute('aria-label', 'Buka menu navigasi');
 }
 
-hamburgerBtn.addEventListener('click', () => {
-  const isOpen = mainNav.classList.toggle('is-open');
-  hamburgerBtn.classList.toggle('is-active', isOpen);
-  hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
-});
+if (hamburgerBtn && mainNav) {
+  hamburgerBtn.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('is-open');
+    hamburgerBtn.classList.toggle('is-active', isOpen);
+    hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+    hamburgerBtn.setAttribute(
+      'aria-label',
+      isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'
+    );
+  });
+
+  // Tutup menu jika pengguna menekan tombol Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mainNav.classList.contains('is-open')) {
+      closeMobileMenu();
+      hamburgerBtn.focus();
+    }
+  });
+
+  // Tutup menu jika klik di luar header
+  document.addEventListener('click', (e) => {
+    if (
+      mainNav.classList.contains('is-open') &&
+      siteHeader &&
+      !siteHeader.contains(e.target)
+    ) {
+      closeMobileMenu();
+    }
+  });
+}
 
 navLinks.forEach((link) => {
   link.addEventListener('click', () => {
@@ -1202,25 +1367,43 @@ navLinks.forEach((link) => {
   });
 });
 
-/* =========================================================
-   FAQ ACCORDION
-   ========================================================= */
+brandLinks.forEach((link) => {
+  link.addEventListener('click', (e) => {
+    closeMobileMenu();
+    if (!isHomePage) return;
 
+    if (window.location.search) {
+      e.preventDefault();
+      window.location.href = 'index.html';
+      return;
+    }
+
+    e.preventDefault();
+    window.location.hash = '#home';
+    showHomeView();
+  });
+});
+
+/* =========================================================
+   FAQ ACCORDION (index.html)
+   ========================================================= */
 const faqItems = document.querySelectorAll('.faq-item');
 
 faqItems.forEach((item) => {
   const button = item.querySelector('.faq-question');
   const answer = item.querySelector('.faq-answer');
+  if (!button || !answer) return;
 
   button.addEventListener('click', () => {
     const isExpanded = button.getAttribute('aria-expanded') === 'true';
 
-    // Tutup item lain agar tampilan tetap rapi
     faqItems.forEach((otherItem) => {
       if (otherItem !== item) {
         otherItem.classList.remove('is-open');
-        otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-        otherItem.querySelector('.faq-answer').hidden = true;
+        const otherBtn = otherItem.querySelector('.faq-question');
+        const otherAnswer = otherItem.querySelector('.faq-answer');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        if (otherAnswer) otherAnswer.hidden = true;
       }
     });
 
@@ -1231,8 +1414,47 @@ faqItems.forEach((item) => {
 });
 
 /* =========================================================
-   INISIALISASI
+   INISIALISASI SESUAI HALAMAN
    ========================================================= */
+if (isHomePage) {
+  renderSoftwareGrid();
+  handleRoute();
+  window.addEventListener('hashchange', handleRoute);
 
-renderSoftwareGrid();
-handleRoute();
+  if (backToHomeBtn) {
+    backToHomeBtn.addEventListener('click', () => {
+      if (isOpenedFromCatalog()) {
+        window.location.href = 'katalog.html';
+      } else {
+        window.location.hash = '#katalog';
+      }
+    });
+  }
+}
+
+if (isCatalogPage) {
+  renderAllCatalog();
+
+  if (catalogSearchInput) {
+    catalogSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderAllCatalog();
+    });
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setActiveFilterPill(btn.dataset.platform);
+      renderAllCatalog();
+    });
+  });
+
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => {
+      searchQuery = '';
+      if (catalogSearchInput) catalogSearchInput.value = '';
+      setActiveFilterPill('all');
+      renderAllCatalog();
+    });
+  }
+}
