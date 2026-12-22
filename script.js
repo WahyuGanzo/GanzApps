@@ -5,7 +5,7 @@
 
 // Jumlah card yang ditampilkan di halaman beranda (index.html)
 // Jika total SOFTWARE_DATA > HOME_SOFTWARE_LIMIT, tombol "Lihat selengkapnya" otomatis muncul
-const HOME_SOFTWARE_LIMIT = 3;
+const HOME_SOFTWARE_LIMIT = 6;
 
 // Ikon SVG Platform (Android, Linux, Windows, Apple)
 const PLATFORM_ICONS = {
