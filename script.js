@@ -5,7 +5,7 @@
 
 // Jumlah card yang ditampilkan di halaman beranda (index.html)
 // Jika total SOFTWARE_DATA > HOME_SOFTWARE_LIMIT, tombol "Lihat selengkapnya" otomatis muncul
-const HOME_SOFTWARE_LIMIT = 3;
+const HOME_SOFTWARE_LIMIT = 6;
 
 // Ikon SVG Platform (Android, Linux, Windows, Apple)
 const PLATFORM_ICONS = {
@@ -960,6 +960,321 @@ const SOFTWARE_DATA = [
     "downloadUrl": "https://newpipe.net/",
     "repoUrl": "https://github.com/teamnewpipe/newpipe"
 },
+{
+    "id": "Toolz",
+    "name": "Toolz",
+    "developer": "Frerox",
+    "platforms": [
+        "android"
+    ],
+    "logoUrl": "https://camo.githubusercontent.com/985c58494dd12520ba9fdb8c0b6013bf7034327a50e52a10283c2a27a8a10903/68747470733a2f2f692e6962622e636f2f6a767437423243792f746f6f6c7a2d676c6173732d69636f6e2d6461726b2d62672e706e67",
+    "description": "Toolz adalah aplikasi utilitas Android komprehensif dan sumber terbuka (open-source) yang menggabungkan 52 alat digital (51 alat di dasbor dalam 6 kategori + 1 layar Network Power Suite) ke dalam satu antarmuka grid dashboard yang responsif. Aplikasi ini dirancang untuk menggantikan berbagai aplikasi satu fungsi dengan prinsip privacy-by-default (alat yang tidak memerlukan jaringan berjalan secara offline di perangkat, tanpa iklan dan tanpa SDK analitik), serta mendukung integrasi sistem seperti Quick Settings tiles, Living Widgets, dan sistem Autofill.",
+    "features": [
+        "Waktu & Produktivitas: Timer, stopwatch, Pomodoro, jam dunia, kalender, daftar tugas (todo list), pengatur layar tetap menyala (caffeinate), dan pelacak fokus (focus flow).",
+        "AI & Utilitas: Asisten AI (pakai API key sendiri), browser bawaan dengan pemblokir iklan/DNS kustom, catatan multimedia, serta pembuat APK/proyek Android Studio dari web (Web to App).",
+        "Media & PDF: Pemutar musik, pengunduh media (YouTube, TikTok, Reels), perekam suara, konverter file (FFmpeg), pembaca PDF, penghapus latar belakang offline, Living Widgets animasi, pembersih file, dan pengukur kebisingan.",
+        "Cahaya & Optik: Senter (mode strobo/SOS/disko), cahaya layar, kaca pembesar, pemindai QR/barcode, pembuat QR, dan pengukur intensitas cahaya (Lux).",
+        "Sensor & Navigasi: Kompas, waterpass (bubble level), speedometer GPS, altimeter, penghitung langkah, penggaris layar, dan pendeteksi warna kamera.",
+        "Matematika & Konversi: Kalkulator ilmiah, konverter 96 satuan, kalkulator tip, kalkulator BMI, dan pemecah persamaan.",
+        "Keamanan & Privasi: Brankas kata sandi terenkripsi (Password Vault), pembuat kata sandi, riwayat clipboard, arsip notifikasi, enkripsi teks/file (AES-256), dan tangkapan layar yang kedaluwarsa otomatis (Purge Shot).",
+        "Perangkat & Sistem: Info perangkat dan baterai, tabel periodik, lempar koin, serta alat diagnostik/optimasi jaringan (Network Tweaks & Network Power Suite).",
+        "Komunikasi: Whisper, aplikasi pesan terenkripsi end-to-end (masih versi beta)."
+    ],
+    "compatibility": [
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "v1.1.8 (BETA)",
+        "tech": "Kotlin 2.5.0, Jetpack Compose, Material 3 Expressive",
+        "license": "GPL-3.0",
+        "category": [
+            "Utility"
+        ],
+        "repo": "https://github.com/freroxx/toolz"
+    },
+    "downloadUrl": "https://toolz-app.vercel.app/",
+    "repoUrl": "https://github.com/freroxx/toolz"
+},
+{
+    "id": "Handy",
+    "name": "Handy",
+    "developer": "cjpais",
+    "platforms": [
+        "windows",
+        "linux",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/cjpais/Handy/refs/heads/main/src-tauri/icons/128x128.png",
+    "description": "Handy adalah aplikasi speech-to-text (transkripsi suara ke teks) desktop yang gratis, sumber terbuka (open-source), dan dapat diperluas (extensible) serta berjalan sepenuhnya secara offline (lokal di komputer). Pengguna cukup menekan pintasan keyboard (shortcut) yang dapat dikonfigurasi, berbicara, dan hasil transkripsinya langsung dimasukkan ke kolom teks aplikasi aktif tanpa mengirim audio ke cloud.",
+    "features": [
+        "Transkripsi Offline & Privat: Memproses suara secara lokal tanpa mengirim data ke cloud.",
+        "Deteksi Aktivitas Suara (VAD): Menyaring keheningan menggunakan Silero VAD.",
+        "Pilihan Model Transkripsi: Mendukung model Whisper (Small, Medium, Turbo, Large) dengan akselerasi GPU bila tersedia, serta Parakeet V3 yang dioptimalkan untuk CPU dan deteksi bahasa otomatis.",
+        "Pintasan Keyboard Fleksibel: Mode tahan-untuk-merekam, ketuk untuk toggle, khusus tahan (hold-only), atau khusus toggle (toggle-only).",
+        "Penempelan Otomatis & Riwayat: Mengirim teks transkripsi ke kotak teks aktif dan menyimpan riwayat transkripsi.",
+        "Ekstensi & Automasi: Mendukung transcription hook kustom (pada macOS dan Linux) untuk memproses teks sebelum ditempelkan, CLI flags lintas platform, debug mode, serta integrasi ekstensi Raycast."
+    ],
+    "compatibility": [
+        {
+            "platform": "windows",
+            "note": "Windows 10 / 11 (64-bit)"
+        },
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "linux",
+            "note": "AppImage, Flatpak, DEB"
+        }
+    ],
+    "details": {
+        "version": "v0.10.3",
+        "tech": "Rust",
+        "license": "MIT",
+        "category": [
+            "Utility"
+        ],
+        "repo": "https://github.com/cjpais/Handy"
+    },
+    "downloadUrl": "https://handy.computer/",
+    "repoUrl": "https://github.com/cjpais/Handy"
+},
+{
+    "id": "ImageToolbox",
+    "name": "ImageToolbox",
+    "developer": "T8RIN",
+    "platforms": [
+        "android"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/T8RIN/ImageToolbox/master/fastlane/metadata/android/en-US/images/logo/logo.png",
+    "description": "ImageToolbox adalah aplikasi manipulasi dan penyuntingan gambar sumber terbuka (open-source) untuk Android yang menawarkan puluhan fitur, mulai dari alat dasar seperti crop dan menggambar hingga rantai filter, OCR, penghapusan latar belakang, pengeditan metadata EXIF, pemrosesan batch, serta peningkatan gambar berbasis AI.",
+    "features": [
+        "Pemrosesan Batch & Rantai Filter",
+        "Penyuntingan & Transformasi Dasar",
+        "AI, Visi Komputer & Teks",
+        "Alat SVG",
+        "Metadata & Forensik/Analisis Gambar",
+        "Kompatibilitas Format & Distribusi"
+    ],
+    "compatibility": [
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "4.3.0",
+        "tech": "Kotlin",
+        "license": "Apache-2.0",
+        "category": [
+            "Utility"
+        ],
+        "repo": "https://github.com/T8RIN/ImageToolbox"
+    },
+    "downloadUrl": "https://play.google.com/store/apps/details?id=ru.tech.imageresizershrinker",
+    "repoUrl": "https://github.com/T8RIN/ImageToolbox"
+},
+{
+    "id": "Scrib",
+    "name": "Scrib",
+    "developer": "23rd",
+    "platforms": [
+        "android"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/23rd/Scrib/refs/heads/master/images/icon-max.png",
+    "description": "Scrib adalah aplikasi transkripsi suara ke teks (speech-to-text) sumber terbuka (open-source) untuk Android yang berjalan secara on-device (offline) sehingga audio tidak keluar dari ponsel kecuali pengguna memilih untuk menggunakan layanan remote. Selain digunakan langsung untuk mentranskripsi file audio, Scrib juga dapat berjalan di latar belakang sebagai mesin transkripsi offline bagi aplikasi lain yang mendukungnya (seperti Forkgram).",
+    "features": [
+        "Transkripsi Audio Offline",
+        "Layanan Transkripsi untuk Aplikasi Lain",
+        "Dukungan Beragam Model Open-Source",
+        "Pilihan Tiga Varian (Build)",
+        "Mesin Tambahan Opsional (tinyasr)",
+        "Transkripsi Remote Opsional"
+    ],
+    "compatibility": [
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "0.40",
+        "tech": "C",
+        "license": "GPL-3.0",
+        "category": [],
+        "repo": "https://github.com/23rd/Scrib"
+    },
+    "downloadUrl": "https://f-droid.org/packages/org.scrib.transcriber/",
+    "repoUrl": "https://github.com/23rd/Scrib"
+},
+{
+    "id": "PocketPal AI",
+    "name": "PocketPal AI",
+    "developer": "Asghar Ghorbani",
+    "platforms": [
+        "android",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/a-ghorbani/pocketpal-ai/main/src/assets/pocketpal-dark-v2.png",
+    "description": "PocketPal AI adalah aplikasi asisten AI pribadi sumber terbuka (open-source) yang menjalankan model bahasa besar (Large Language Models / LLM) langsung di perangkat ponsel tanpa memerlukan akun, cloud, atau koneksi internet. Pengguna dapat mengunduh model secara langsung (termasuk dari Hugging Face atau penyimpanan lokal), mengobrol secara offline, menggunakan fitur suara, hingga membiarkan model menjalankan alat (tool use / Talents) secara lokal.",
+    "features": [
+        "Chat LLM Offline",
+        "Integrasi Model & Hugging Face",
+        "Akselerasi Hardware",
+        "Pals & PalsHub",
+        "Dukungan Suara (ASR & TTS)",
+        "Tool Use (Talents)",
+        "Benchmark Perangkat",
+        "Server API Lokal",
+        "Dukungan Multibahasa & Manajemen Memori"
+    ],
+    "compatibility": [
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "v1.25.1",
+        "tech": "TypeScript 5.9.3",
+        "license": "MIT",
+        "category": [
+            "Productivity"
+        ],
+        "repo": "https://github.com/a-ghorbani/pocketpal-ai"
+    },
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.pocketpalai",
+    "repoUrl": "https://github.com/a-ghorbani/pocketpal-ai"
+},
+{
+    "id": "Local Dream",
+    "name": "Local Dream",
+    "developer": "xororz",
+    "platforms": [
+        "android"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/xororz/local-dream/master/assets/icon.png",
+    "description": "Local Dream adalah aplikasi gratis dan sumber terbuka (open-source) untuk menjalankan model Stable Diffusion secara lokal di perangkat Android. Aplikasi ini memanfaatkan akselerasi Snapdragon NPU (selain juga mendukung inferensi CPU/GPU) dan saat ini berfokus pada model SD1.5 dan SDXL (dukungan SD2.1 sudah tidak dilanjutkan).",
+    "features": [
+        "Pembuatan & Penyuntingan Gambar AI",
+        "Akselerasi Snapdragon NPU & CPU/GPU",
+        "Dukungan Model DiT Teroptimasi",
+        "Image Upscaling",
+        "Pemotongan Gambar (Cropping)",
+        "Filter Konten NSFW"
+    ],
+    "compatibility": [
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "v2.8.1",
+        "tech": "Kotlin",
+        "license": "Other",
+        "category": [
+            "Utility"
+        ],
+        "repo": "https://github.com/xororz/local-dream"
+    },
+    "downloadUrl": "https://play.google.com/store/apps/details?id=io.github.xororz.localdream",
+    "repoUrl": "https://github.com/xororz/local-dream"
+},
+{
+    "id": "Aegis Authenticator",
+    "name": "Aegis Authenticator",
+    "developer": "Beem Development",
+    "platforms": [
+        "android"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/beemdevelopment/Aegis/master/metadata/en-US/images/icon.png",
+    "description": "Aegis Authenticator adalah aplikasi pengelola token autentikasi dua faktor (two-factor authentication / 2FA) untuk Android yang gratis, aman, dan sumber terbuka (open-source). Aplikasi ini mendukung algoritma standar industri HOTP dan TOTP, kompatibel dengan Google Authenticator, serta menawarkan enkripsi brankas (vault) yang kuat dan fitur pencadangan (backup).",
+    "features": [
+        "Keamanan & Enkripsi Vault",
+        "Kompatibilitas Algoritma & Layanan",
+        "Penambahan & Impor Akun",
+        "Organisasi & Tampilan",
+        "Ekspor & Backup Otomatis"
+    ],
+    "compatibility": [
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "v3.4.3",
+        "tech": "Java",
+        "license": "GPL-3.0",
+        "category": [
+            "Security"
+        ],
+        "repo": "https://github.com/beemdevelopment/aegis"
+    },
+    "downloadUrl": "https://getaegis.app/",
+    "repoUrl": "https://github.com/beemdevelopment/aegis"
+},
+{
+    "id": "Organic Maps",
+    "name": "Organic Maps",
+    "developer": "MapsWithMe (MAPS.ME)",
+    "platforms": [
+        "android",
+        "windows",
+        "linux",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/organicmaps/organicmaps/master/qt/res/logo.png",
+    "description": "Organic Maps adalah aplikasi peta offline dan GPS yang mengutamakan privasi (privacy-first), gratis, dan sumber terbuka (open-source) untuk pelancong, turis, pendaki (hikers), dan pesepeda. Aplikasi ini menggunakan data OpenStreetMap, berjalan tanpa iklan maupun pelacakan/pengumpulan data, serta dirancang agar hemat baterai dan ruang penyimpanan.",
+    "features": [
+        "Peta Offline Detail",
+        "Jalur Pendakian & Bersepeda",
+        "Navigasi Turn-by-Turn",
+        "Transportasi Publik",
+        "Pencarian Offline",
+        "Bookmark & Trek",
+        "Dark Mode"
+    ],
+    "compatibility": [
+        {
+            "platform": "windows",
+            "note": "Windows 10 / 11 (64-bit)"
+        },
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "linux",
+            "note": "AppImage, Flatpak, DEB"
+        },
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "2026.12.02-5-android",
+        "tech": "C++",
+        "license": "Apache-2.0",
+        "category": [
+            "Productivity"
+        ],
+        "repo": "https://github.com/organicmaps/organicmaps"
+    },
+    "downloadUrl": "https://organicmaps.app/id/",
+    "repoUrl": "https://github.com/organicmaps/organicmaps"
+},
+
 ];
 
 /* =========================================================
