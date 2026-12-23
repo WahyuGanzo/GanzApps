@@ -34,6 +34,54 @@ const PLATFORM_ICONS = {
  * - Periksa dan perbarui nomor versi, tautan rilis, dan lisensi langsung dari halaman GitHub masing-masing.
  */
 const SOFTWARE_DATA = [
+    {
+    "id": "ArtCraft Launcher",
+    "name": "ArtCraft Launcher",
+    "developer": "storytold",
+    "platforms": [
+        "windows",
+        "linux",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/storytold/craft-launcher/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.artcraft-launcher.png",
+    "description": "ArtCraft Launcher adalah aplikasi native ringan yang menjadi satu tempat terpusat untuk memasang (install), memperbarui (update), dan membuka seluruh aplikasi dalam Craft App Suite (seperti PhotoCraft, LightCraft, FilmCraft, DesignCraft, VectorCraft, PdfCraft, EffectCraft, AniCraft, WordCraft, DeckCraft, GridCraft, CADCraft, SoundCraft, FigCraft, Craft Anything, TextureCraft, MaterialCraft, serta aplikasi komunitas SolidCraft, MailCraft, dan NoteCraft). Software ini memilihkan versi unduhan yang sesuai dengan sistem operasi serta prosesor pengguna, memverifikasi integritasnya, memberi notifikasi pembaruan, dan dapat berjalan di system tray atau menu bar.",
+    "features": [
+        "Instalasi satu klik (Install in one click) dengan pemilihan paket otomatis sesuai OS dan CPU serta verifikasi checksum SHA-256",
+        "Pembaruan otomatis & pengecekan rilis GitHub disertai notifikasi (Stay up to date)",
+        "Pembaruan mandiri untuk aplikasi launcher itu sendiri (Update and restart)",
+        "Akses cepat dari satu jendela, system tray, atau menu bar (Always at hand)",
+        "Craft Font Manager (jelajah koleksi Google Fonts/Noto, pratinjau, dan instalasi ke penyimpanan font bersama)",
+        "Halaman Extensions (jelajah proyek publik di craft.ing untuk versi desktop)",
+        "Katalog aplikasi, tautan unduhan platform, dan tautan craft.ing (untuk versi browser/web)",
+        "Dukungan antarmuka multibahasa (15 bahasa termasuk Inggris, Jepang, Mandarin Sederhana/Tradisional, Jerman, Prancis, Spanyol, Rusia, dan lainnya)",
+        "Pencatatan log otomatis (artcraft-launcher.log)"
+    ],
+    "compatibility": [
+        {
+            "platform": "windows",
+            "note": "Windows 10 / 11 (64-bit)"
+        },
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "linux",
+            "note": "AppImage, Flatpak, DEB"
+        }
+    ],
+    "details": {
+        "version": "v0.21.1",
+        "tech": "Rust",
+        "license": "MIT",
+        "category": [
+            "Productivity"
+        ],
+        "repo": "https://github.com/storytold/craft-launcher"
+    },
+    "downloadUrl": "https://getartcraft.com/",
+    "repoUrl": "https://github.com/storytold/craft-launcher"
+},
   {
     id: 'localsend',
     name: 'LocalSend',
@@ -1273,6 +1321,273 @@ const SOFTWARE_DATA = [
     },
     "downloadUrl": "https://organicmaps.app/id/",
     "repoUrl": "https://github.com/organicmaps/organicmaps"
+},
+{
+    "id": "ZYX",
+    "name": "ZYX",
+    "developer": "Henry Wizzrd",
+    "platforms": [
+        "android",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/henrywizzrd/zyx/main/assets/icon.png",
+    "description": "ZYX adalah aplikasi pemutar musik yang dapat dikustomisasi untuk iPhone dan Android yang menekankan tampilan visual sekaligus pemutaran audio, seperti pemutar piringan hitam (vinyl), tema bergerak, dock bergaya Apple Music yang menyesuaikan orientasi layar, lirik saat memutar lagu, serta unduhan luring (offline).",
+    "features": [
+        "Pemutar vinyl dengan curved time bar dan latar asap yang menyesuaikan warna sampul album",
+        "Tema bergerak (live themes: Smoke, Snow, Sakura, Aurora, Rain, Neon, Starry, dan lainnya)",
+        "Dock bergaya Apple Music (glass tab bar dengan sorotan geser, serta vertical dock dan pill mini player saat orientasi landscape)",
+        "Tampilan lirik saat mendengarkan musik",
+        "Unduhan luring (offline listening) satu ketukan untuk album atau playlist",
+        "Pencatatan log bawaan (Settings › Log) untuk berbagi laporan bug",
+        "Pembaruan di dalam aplikasi setelah instalasi awal"
+    ],
+    "compatibility": [
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "v1.4.0",
+        "tech": "TypeScript",
+        "license": "MIT",
+        "category": [
+            "Multimedia"
+        ],
+        "repo": "https://github.com/henrywizzrd/zyx"
+    },
+    "downloadUrl": "https://github.com/henrywizzrd/zyx/releases/tag/v1.4.0",
+    "repoUrl": "https://github.com/henrywizzrd/zyx"
+},
+{
+    "id": "Obtainium",
+    "name": "Obtainium",
+    "developer": "ImranR98",
+    "platforms": [
+        "android"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/icon_small.png",
+    "description": "Obtainium adalah aplikasi Android yang memungkinkan pengguna memasang (install) dan memperbarui (update) aplikasi secara langsung dari halaman rilis resminya (source), serta menerima notifikasi ketika rilis baru tersedia.",
+    "features": [
+        "Instalasi dan pembaruan aplikasi Android langsung dari halaman rilis sumber",
+        "Notifikasi saat rilis aplikasi baru tersedia",
+        "Dukungan sumber open source umum (GitHub, GitLab, Forgejo/Codeberg, F-Droid, repo F-Droid pihak ketiga, IzzyOnDroid, SourceHut)",
+        "Dukungan sumber umum lainnya (APKPure, Aptoide, Uptodown, itch.io, Huawei AppGallery, Tencent App Store, vivo App Store (CN), RuStore, Farsroid, Samsung Galaxy Store, LiteAPKs, APK4Free, CoolApk, SourceForge, Jenkins Jobs)",
+        "Dukungan mode Track-Only (APKMirror, RockMods)",
+        "Dukungan sumber spesifik aplikasi (Telegram App, Neutron Code)",
+        "Dukungan tautan APK langsung dan fallback halaman HTML",
+        "Konfigurasi aplikasi crowdsourced melalui apps.obtainium.imranr.dev",
+        "Integrasi verifikasi aplikasi (\"Verified Apps\") serta PGP public key untuk verifikasi hash APK",
+        "Tema gelap (Dark Theme) dan Material You"
+    ],
+    "compatibility": [
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "v1.7.6",
+        "tech": "Dart",
+        "license": "GPL-3.0",
+        "category": [
+            "Utility"
+        ],
+        "repo": "https://github.com/ImranR98/Obtainium"
+    },
+    "downloadUrl": "https://obtainium.imranr.dev/",
+    "repoUrl": "https://github.com/ImranR98/Obtainium"
+},
+{
+    "id": "Canta",
+    "name": "Canta",
+    "developer": "samolego",
+    "platforms": [
+        "android"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/samolego/Canta/master/androidApp/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "description": "Canta adalah alat untuk mencopot pemasangan (uninstall) aplikasi bawaan maupun aplikasi pengguna di Android tanpa akses root dengan memanfaatkan Shizuku (atau langsung melalui browser dengan kabel data USB). Aplikasi ini terintegrasi dengan Universal Debloat List untuk membantu pengguna melakukan debloat perangkat Android.",
+    "features": [
+        "Uninstall aplikasi pengguna maupun pre-installed tanpa akses root (melalui Shizuku)",
+        "Penggunaan langsung lewat browser (memerlukan kabel data USB dan browser berbasis Chromium)",
+        "Integrasi dengan Universal Debloat List untuk rekomendasi keamanan",
+        "Pencarian aplikasi dan tampilan deskripsi aplikasi",
+        "Mendeteksi aplikasi yang sebelumnya sudah di-uninstall (termasuk lintas reinstall)",
+        "Dukungan multi-user (pada web dan desktop)",
+        "Verifikasi keaslian APK menggunakan SHA-256 certificate fingerprint",
+        "Dukungan terjemahan komunitas melalui Crowdin"
+    ],
+    "compatibility": [
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "v4.1.0",
+        "tech": "Kotlin",
+        "license": "GPL-3.0",
+        "category": [
+            "Utility"
+        ],
+        "repo": "https://github.com/samolego/Canta"
+    },
+    "downloadUrl": "https://samolego.github.io/Canta/",
+    "repoUrl": "https://github.com/samolego/Canta"
+},
+{
+    "id": "Riff",
+    "name": "Riff",
+    "developer": "rootscripts",
+    "platforms": [
+        "android",
+        "windows",
+        "linux",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/rootscripts/riff/43ad858b7dd845faff76733230953ffbb7ed553f/assets/01-default.svg",
+    "description": "Riff adalah aplikasi pemutar musik desktop open-source gratis yang dapat melakukan streaming tanpa iklan dari YouTube Music, YouTube, dan SoundCloud serta memutar file audio lokal (FLAC, WAV, MP3, OGG, M4A). Aplikasi ini tidak memerlukan akun atau langganan, tanpa backend eksternal maupun telemetri/pelacakan, dan dilengkapi visualisasi shader WebGL.",
+    "features": [
+        "Streaming YouTube Music, YouTube, dan SoundCloud tanpa iklan dengan fallback otomatis",
+        "Pemutaran audio lokal (FLAC, WAV, MP3, OGG, M4A)",
+        "Lirik tersinkronisasi per suku kata (syllable-synced) dan timestamp dengan dukungan .lrc, timing offset manual, serta terjemahan",
+        "Editor audio & preset (10-band equalizer, kontrol kecepatan & pitch, reverb, bass boost, clear sound, volume normalizer, sleep timer, serta preset seperti slowed + reverb dan nightcore)",
+        "Impor dan sinkronisasi playlist publik (Spotify, Apple Music, Deezer, VK Music, Yandex Music, YouTube Music, TikTok, dan YouTube)",
+        "Visualizer audio WebGL dan Canvas (tipe wave, bars, swift)",
+        "Kustomisasi antarmuka & tema (warna dinamis dari sampul album, editor CSS bawaan, pengaturan kecerahan, 20+ ikon serta ikon kustom)",
+        "Discord Rich Presence (RPC)",
+        "Last.fm scrobbler bawaan",
+        "Sistem plugin dan tema .css kustom"
+    ],
+    "compatibility": [
+        {
+            "platform": "windows",
+            "note": "Windows 10 / 11 (64-bit)"
+        },
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "linux",
+            "note": "AppImage, Flatpak, DEB"
+        },
+        {
+            "platform": "android",
+            "note": "Android 7.0 atau terbaru"
+        }
+    ],
+    "details": {
+        "version": "v0.8.2",
+        "tech": "JavaScript",
+        "license": "GPL-3.0",
+        "category": [
+            "Multimedia"
+        ],
+        "repo": "https://github.com/rootscripts/riff"
+    },
+    "downloadUrl": "https://riff.hs.vc/",
+    "repoUrl": "https://github.com/rootscripts/riff"
+},
+{
+    "id": "RePixel",
+    "name": "RePixel",
+    "developer": "Sebastian Solano",
+    "platforms": [
+        "windows",
+        "linux",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/juansebsol/re-pixel/main/docs/images/repixel-logo.svg",
+    "description": "RePixel adalah aplikasi desktop open-source yang ditulis dalam bahasa Rust untuk memperbesar (upscaling), meningkatkan kualitas, dan merestorasi gambar menggunakan AI secara lokal di komputer pengguna—tanpa akun, langganan, atau cloud.",
+    "features": [
+        "Enam model upscaling (General, Photo, Web photo, Art, Text, dan Fine detail)",
+        "Restorasi gambar (face restoration, perbaikan kompresi, denoise, dan sharpen)",
+        "Pengaturan ukuran output bebas (berdasarkan faktor skala maupun lebar/tinggi tertentu)",
+        "Pemrosesan massal (batch processing) dengan ekspor ke PNG atau JPEG tanpa menimpa file asli",
+        "Tampilan perbandingan (Original, Enhanced, Split, dan Side by Side) dengan zoom dan pan",
+        "Crop, rotate, flip, dan straighten sebelum memperbesar gambar",
+        "Pemrosesan gambar besar dalam tile di latar belakang dengan indikator progres dan tombol Stop",
+        "Antarmuka baris perintah (repixel-cli) untuk terminal atau skrip",
+        "Berjalan sepenuhnya secara lokal/privat dan mendukung format PNG, JPEG, WebP, serta TIFF"
+    ],
+    "compatibility": [
+        {
+            "platform": "windows",
+            "note": "Windows 10 / 11 (64-bit)"
+        },
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "linux",
+            "note": "AppImage, Flatpak, DEB"
+        }
+    ],
+    "details": {
+        "version": "v0.5.0",
+        "tech": "Rust",
+        "license": "MIT",
+        "category": [
+            "Design"
+        ],
+        "repo": "https://github.com/juansebsol/re-pixel"
+    },
+    "downloadUrl": "https://github.com/juansebsol/re-pixel/releases",
+    "repoUrl": "https://github.com/juansebsol/re-pixel"
+},
+{
+    "id": "Liner",
+    "name": "Liner",
+    "developer": "tryliner",
+    "platforms": [
+        "windows",
+        "linux",
+        "macos"
+    ],
+    "logoUrl": "https://raw.githubusercontent.com/tryliner/desktop/188cbe889f20bf2ea6b03e33db93008d095b6298/src/assets/logo.svg",
+    "description": "Liner adalah aplikasi pemutar musik desktop modern yang memungkinkan pengguna menarik musik dan playlist dari platform lain ke dalam satu aplikasi yang bersih, tanpa iklan dan fitur yang berlebihan. Aplikasi ini terhubung ke backend API resmi Liner untuk katalog musik, pemutaran streaming, dan lirik tersinkronisasi per suku kata dengan visual dinamis reaktif.",
+    "features": [
+        "Menarik musik dan playlist dari platform lain ke satu aplikasi (termasuk fallback YouTube Music & SoundCloud)",
+        "Lirik tersinkronisasi per suku kata (syllable-synced lyrics) dan tampilan lirik layar penuh",
+        "Visual latar belakang dinamis reaktif (berbasis shader WebGL Kawarp)",
+        "Impor dan pemutaran file audio lokal (protokol liner-local://)",
+        "Jendela overlay pemutar mengambang (floating overlay player)",
+        "Integrasi Discord Rich Presence",
+        "Dukungan fitur My Wave, koleksi/pustaka, pencarian, pengaturan aksen warna, serta penyimpanan/pembersihan cache",
+        "Dukungan terjemahan untuk 11 bahasa",
+        "Pembaruan aplikasi otomatis (updates) dan deep links"
+    ],
+    "compatibility": [
+        {
+            "platform": "windows",
+            "note": "Windows 10 / 11 (64-bit)"
+        },
+        {
+            "platform": "apple",
+            "note": "macOS 11+ & iOS 13+"
+        },
+        {
+            "platform": "linux",
+            "note": "AppImage, Flatpak, DEB"
+        }
+    ],
+    "details": {
+        "version": "2.2.0",
+        "tech": "TypeScript",
+        "license": "MIT",
+        "category": [
+            "Multimedia"
+        ],
+        "repo": "https://github.com/tryliner/desktop"
+    },
+    "downloadUrl": "https://tryliner.tech/",
+    "repoUrl": "https://github.com/tryliner/desktop"
 },
 
 ];
