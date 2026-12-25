@@ -77,35 +77,12 @@
         <p class="section-subtitle" id="catalog-count" aria-live="polite"></p>
       </div>
 
-      <!-- Kolom Pencarian & Filter Platform -->
-      <div class="catalog-toolbar">
-        <input
-          type="search"
-          id="catalog-search"
-          class="catalog-search-input"
-          placeholder="Cari nama aplikasi, developer, atau kategori..."
-          aria-label="Cari software"
-          autocomplete="off"
-        />
-        <div class="filter-pills" id="platform-filters" role="group" aria-label="Filter berdasarkan platform">
-          <button type="button" class="filter-pill is-active" data-platform="all" aria-pressed="true">Semua</button>
-          <button type="button" class="filter-pill" data-platform="windows" aria-pressed="false">Windows</button>
-          <button type="button" class="filter-pill" data-platform="apple" aria-pressed="false">Apple</button>
-          <button type="button" class="filter-pill" data-platform="linux" aria-pressed="false">Linux</button>
-          <button type="button" class="filter-pill" data-platform="android" aria-pressed="false">Android</button>
-        </div>
-      </div>
+      
 
       <!-- Grid: 3 kolom Desktop, 2 kolom Mobile -->
       <div class="software-grid" id="all-software-grid" aria-live="polite"></div>
 
-      <!-- Status Kosong jika Filter / Pencarian Tidak Cocok -->
-      <div class="catalog-empty" id="catalog-empty" hidden>
-        <p>Tidak ada software yang cocok dengan pencarian atau filter tersebut.</p>
-        <button type="button" class="btn btn-outline btn-reset-filter" id="reset-filters">
-          Reset pencarian & filter
-        </button>
-      </div>
+      
     </div>
   </main>
 
